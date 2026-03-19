@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awara Co., Ltd - ကြေးကဗ္မည်း လုပ်ငန်း</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pyidaungsu', 'Myanmar3', 'Noto Sans Myanmar', sans-serif;
+        }
+
+        body {
+            background-color: #faf7f2;
+        }
+
+        /* Header */
+        .top-bar {
+            background-color: #8B5A2B;
+            color: white;
+            text-align: center;
+            padding: 8px;
+            font-size: 14px;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #5D3A1A;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo h2 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .logo p {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .nav-links a:hover {
+            color: #FFD700;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23b87c4b"/><circle cx="50" cy="50" r="20" fill="%23d4a373" opacity="0.3"/></svg>');
+            height: 500px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            margin: 0 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background-color: #FFD700;
+            color: #5D3A1A;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #F4C430;
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        /* Services Section */
+        .services {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            color: #5D3A1A;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 18px;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background-color: #FFE5B4;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 40px;
+        }
+
+        .service-card h3 {
+            color: #5D3A1A;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Stats Section */
+        .stats {
+            background-color: #8B5A2B;
+            padding: 60px 20px;
+            color: white;
+        }
+
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            color: #FFD700;
+        }
+
+        .stat-item p {
+            font-size: 18px;
+        }
+
+        /* Gallery */
+        .gallery {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .gallery-item {
+            height: 250px;
+            background-color: #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-item::before {
+            content: "ကြေးပြား နမူနာ";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(93, 58, 26, 0.8);
+            color: white;
+            padding: 10px;
+            text-align: center;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover::before {
+            transform: translateY(0);
+        }
+
+        .gallery-item:nth-child(1) { background: linear-gradient(45deg, #CD7F32, #B87333); }
+        .gallery-item:nth-child(2) { background: linear-gradient(45deg, #B87333, #8B5A2B); }
+        .gallery-item:nth-child(3) { background: linear-gradient(45deg, #8B5A2B, #5D3A1A); }
+        .gallery-item:nth-child(4) { background: linear-gradient(45deg, #C0C0C0, #A9A9A9); }
+        .gallery-item:nth-child(5) { background: linear-gradient(45deg, #B76E79, #9A4D56); }
+        .gallery-item:nth-child(6) { background: linear-gradient(45deg, #DAA520, #B8860B); }
+
+        /* Contact Section */
+        .contact {
+            background-color: #5D3A1A;
+            color: white;
+            padding: 60px 20px;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 5px;
+            background-color: rgba(255,255,255,0.9);
+        }
+
+        .contact-form textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            background-color: #FFD700;
+            color: #5D3A1A;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .contact-form button:hover {
+            background-color: #F4C430;
+        }
+
+        /* Payment Methods */
+        .payment {
+            background-color: #f0f0f0;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .payment h3 {
+            color: #5D3A1A;
+            margin-bottom: 20px;
+        }
+
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .payment-method {
+            background: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2C1A0E;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .social-links {
+            margin-bottom: 20px;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 18px;
+        }
+
+        .footer-text {
+            color: #999;
+            font-size: 14px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero-content h1 {
+                font-size: 32px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .btn {
+                display: block;
+                width: 100%;
+                margin: 10px 0;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .service-card {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        🕯️ ဆရာတော်ကြီးများ၏ ဩဝါဒအတိုင်း စိတ်ချယုံကြည်စွာ လုပ်ကိုင်ဆောင်ရွက်နေပါသည်
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <h2>ကြေးကဗ္မည်း</h2>
+            <p>မြန်မာ့ရိုးရာ လက်မှုအနုပညာ</p>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">ပင်မ</a>
+            <a href="about.html">ဝန်ဆောင်မှုများ</a>
+            <a href="viewproject.html">နမူနာများ</a>
+            <a href="contant.html">ဆက်သွယ်ရန်</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>ကြေးကဗ္မည်း အနုပညာ</h1>
+            <p>အရည်အသွေးမြင့် ကြေးပြားများကို ယုံကြည်စိတ်ချစွာ မှာယူနိုင်ပါပြီ</p>
+            <div>
+                <button class="btn btn-primary" onclick="showContact()">ဆက်သွယ်ရန်</button>
+                <button class="btn btn-outline" onclick="showGallery()">နမူနာကြည့်ရန်</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="section-title">
+            <h2>ကျွန်ုပ်တို့၏ ဝန်ဆောင်မှုများ</h2>
+            <p>အရည်အသွေးမြင့် ကြေးကဗ္မည်းများကို စိတ်ကြိုက်ပြုလုပ်ပေးနေပါသည်</p>
+        </div>
+        <div class="service-grid">
+            <div class="service-card">
+                <div class="service-icon">🛕</div>
+                <h3>ဘုရားကဗ္မည်း</h3>
+                <p>စေတီပုထိုး၊ ဘုရားစေတီတော်များအတွက် အုတ်မြစ်ခဲကဗ္မည်းများ</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🔔</div>
+                <h3>ခေါင်းလောင်းကဗ္မည်း</h3>
+                <p>ဘုရားခေါင်းလောင်း၊ စိန်တန်းဆောင်းများအတွက် အလှူရှင်နာမည်ပြား</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🏛️</div>
+                <h3>ကျောင်းကန်ကဗ္မည်း</h3>
+                <p>ကျောင်း၊ ကန်၊ ဇရပ်များအတွက် မှတ်တမ်းတင်ကဗ္မည်းပြားများ</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">⚱️</div>
+                <h3>အထူးပြုလုပ်ချက်များ</h3>
+                <p>ကြေး၊ စတီး၊ စကျင်ကျောက် အမျိုးမျိုးဖြင့် စိတ်ကြိုက်ပြုလုပ်ပေးခြင်း</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📜</div>
+                <h3>စာသားရေးထွင်း</h3>
+                <p>လိုချင်သော စာသား၊ ပုံစံများကိ် အတိအကျရေးထွင်းပေးခြင်း</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🚚</div>
+                <h3>ပို့ဆောင်ရေး</h3>
+                <p>မြန်မာနိုင်ငံတစ်ဝန်း အခမဲ့ပို့ဆောင်ပေးခြင်း</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>၂၀+</h3>
+                <p>နှစ်ပေါင်းအတွေ့အကြုံ</p>
+            </div>
+            <div class="stat-item">
+                <h3>၅၀၀+</h3>
+                <p>ပြီးစီးခဲ့သောလုပ်ငန်း</p>
+            </div>
+            <div class="stat-item">
+                <h3>၁၀၀+</h3>
+                <p>ဘုရားစေတီတော်များ</p>
+            </div>
+            <div class="stat-item">
+                <h3>၂၄/၇</h3>
+                <p>ဆက်သွယ်မေးမြန်းနိုင်</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="section-title">
+            <h2>ကျွန်ုပ်တို့၏ လက်ရာများ</h2>
+            <p>ပြီးစီးခဲ့သော ကြေးကဗ္မည်းအချို့၏ နမူနာများ</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="img/image.png" alt="Gallery Image 1"></div>
+            <div class="gallery-item"><img src="img/1.png" alt="Gallery Image 2"></div>
+            <div class="gallery-item"><img src="img/1.png" alt="Gallery Image 3"></div>
+            <div class="gallery-item"><img src="img/image.png" alt="Gallery Image 4"></div>
+            <div class="gallery-item"><img src="img/1.png" alt="Gallery Image 5"></div>
+            <div class="gallery-item"><img src="img/1.png" alt="Gallery Image 6"></div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>ဆက်သွယ်ရန်</h3>
+                <p>📞 09-7654321, 09-1234567</p>
+                <p>📧 kyaykabar@gmail.com</p>
+                <p>📍 အမှတ် ၁၂၃၊ ၈၆ လမ်း၊ မန္တလေးမြို့</p>
+                <p>⏰ နံနက် ၈း၀၀ မှ ညနေ ၆း၀၀ ထိ</p>
+                <p>💬 Viber, Messenger, Telegram</p>
+                
+                <div style="margin-top: 30px;">
+                    <h4>လူမှုကွန်ရက်စာမျက်နှာများ</h4>
+                    <p>📱 Facebook / ကြေးကဗ္မည်း အနုပညာ</p>
+                    <p>📱 TikTok / @kyaykabar.art</p>
+                    <p>📱 YouTube / ကြေးကဗ္မည်းလုပ်ငန်း</p>
+                </div>
+            </div>
+            <div class="contact-form">
+                <h3>အမြန်စာပို့ရန်</h3>
+                <input type="text" id="name" placeholder="အမည်" value="">
+                <input type="text" id="phone" placeholder="ဖုန်းနံပါတ်" value="">
+                <input type="email" id="email" placeholder="Email" value="">
+                <textarea id="message" placeholder="အကြောင်းအရာ"></textarea>
+                <button onclick="sendMessage()">စာပို့မည်</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Methods -->
+    <section class="payment">
+        <h3>ငွေပေးချေမှုစနစ်များ</h3>
+        <div class="payment-methods">
+            <span class="payment-method">KBZ Pay</span>
+            <span class="payment-method">Wave Money</span>
+            <span class="payment-method">AYA Pay</span>
+            <span class="payment-method">CB Pay</span>
+            <span class="payment-method">OK$</span>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="#">Facebook</a>
+            <a href="#">TikTok</a>
+            <a href="#">YouTube</a>
+            <a href="#">Viber</a>
+            <a href="#">Telegram</a>
+        </div>
+        <div class="footer-text">
+            <p>© Awara Co., Ltd.2026 ကြေးကဗ္မည်း လုပ်ငန်း - မြန်မာနိုင်ငံတစ်ဝန်း ပို့ဆောင်ပေးခြင်း</p>
+            <p style="margin-top: 10px;">မြန်မာ့ရိုးရာ လက်မှုအနုပညာဖြင့် တန်ဖိုးရှိသော အမှတ်တရများ ဖန်တီးခြင်း</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        function showContact() {
+            document.getElementById('contact').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        function showGallery() {
+            document.getElementById('gallery').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        function sendMessage() {
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            if (!name || !phone || !message) {
+                alert('ကျေးဇူးပြု၍ အမည်၊ ဖုန်းနံပါတ်နှင့် အကြောင်းအရာ ဖြည့်သွင်းပါ။');
+                return;
+            }
+
+            // Viber link ဖွင့်မည်
+            window.open(`viber://pa?chatURI=kyaykabar&text=အမည်: ${name}%0Aဖုန်း: ${phone}%0AEmail: ${email}%0A${message}`, '_blank');
+            
+            // ဒါမှမဟုတ် WhatsApp link
+            // window.open(`https://wa.me/9597654321?text=အမည်: ${name}%0Aဖုန်း: ${phone}%0AEmail: ${email}%0A${message}`, '_blank');
+        }
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Counter animation for stats
+        function animateValue(element, start, end, duration) {
+            const range = end - start;
+            const increment = range / (duration / 50);
+            let current = start;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= end) {
+                    current = end;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.round(current).toLocaleString() + '+';
+            }, 50);
+        }
+
+        // Start counter animation when stats section is visible
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const stats = document.querySelectorAll('.stat-item h3');
+                    animateValue(stats[0], 0, 20, 2000);
+                    animateValue(stats[1], 0, 500, 2000);
+                    animateValue(stats[2], 0, 100, 2000);
+                    animateValue(stats[3], 0, 24, 2000);
+                    observer.disconnect();
+                }
+            });
+        });
+
+        observer.observe(document.querySelector('.stats'));
+    </script>
+</body>
+</html>

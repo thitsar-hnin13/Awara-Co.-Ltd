@@ -1,0 +1,1872 @@
+<!doctype html>
+<html lang="my">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ဆက်သွယ်ရန် - ကြေးကဗ္မည်း လုပ်ငန်း</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Pyidaungsu", "Myanmar3", "Noto Sans Myanmar", sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #fff9f0 0%, #faf0e6 100%);
+        min-height: 100vh;
+      }
+
+      /* Navigation */
+      nav {
+        background: rgba(93, 58, 26, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 15px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: white;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+      }
+
+      .logo {
+        position: relative;
+      }
+
+      .logo h2 {
+        font-size: 28px;
+        margin-bottom: 5px;
+        background: linear-gradient(135deg, #ffd700, #fff8e7, #ffd700);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-size: 200% auto;
+        animation: shine 3s linear infinite;
+      }
+
+      @keyframes shine {
+        to {
+          background-position: 200% center;
+        }
+      }
+
+      .logo p {
+        font-size: 12px;
+        color: #ffe5b4;
+        letter-spacing: 1px;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 40px;
+      }
+
+      .nav-links a {
+        color: white;
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: 500;
+        position: relative;
+        padding: 5px 0;
+        transition: all 0.3s;
+      }
+
+      .nav-links a::before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #ffd700, transparent);
+        transform: scaleX(0);
+        transition: transform 0.3s;
+      }
+
+      .nav-links a:hover::before,
+      .nav-links a.active::before {
+        transform: scaleX(1);
+      }
+
+      .nav-links a:hover {
+        color: #ffd700;
+        text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+      }
+
+      .nav-links a.active {
+        color: #ffd700;
+      }
+
+      /* Hero Section */
+      .contact-hero {
+        background: linear-gradient(135deg, #5d3a1a, #8b5a2b);
+        position: relative;
+        padding: 100px 20px;
+        overflow: hidden;
+      }
+
+      .contact-hero::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 215, 0, 0.1) 0%,
+          transparent 50%
+        );
+        animation: rotate 30s linear infinite;
+      }
+
+      .contact-hero::after {
+        content: "🕯️";
+        position: absolute;
+        font-size: 200px;
+        opacity: 0.05;
+        bottom: -50px;
+        right: -50px;
+        transform: rotate(15deg);
+      }
+
+      @keyframes rotate {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .hero-content {
+        position: relative;
+        max-width: 800px;
+        margin: 0 auto;
+        text-align: center;
+        color: white;
+        z-index: 1;
+      }
+
+      .hero-content h1 {
+        font-size: 64px;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        animation: fadeInUp 1s ease;
+      }
+
+      .hero-content p {
+        font-size: 20px;
+        line-height: 1.8;
+        opacity: 0.95;
+        animation: fadeInUp 1s ease 0.2s both;
+      }
+
+      .hero-decoration {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 30px;
+        animation: fadeInUp 1s ease 0.4s both;
+      }
+
+      .decoration-dot {
+        width: 10px;
+        height: 10px;
+        background: #ffd700;
+        border-radius: 50%;
+        box-shadow: 0 0 20px #ffd700;
+      }
+
+      /* Container */
+      .container {
+        max-width: 1400px;
+        margin: -50px auto 60px;
+        padding: 0 30px;
+        position: relative;
+        z-index: 10;
+      }
+
+      /* Contact Cards Grid */
+      .contact-cards {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 25px;
+        margin-bottom: 60px;
+      }
+
+      .contact-card {
+        background: white;
+        padding: 35px 20px;
+        border-radius: 30px;
+        text-align: center;
+        box-shadow: 0 20px 40px rgba(93, 58, 26, 0.1);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+        border: 1px solid rgba(255, 215, 0, 0.1);
+      }
+
+      .contact-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(90deg, #ffd700, #ffa500, #ffd700);
+        transform: translateX(-100%);
+        transition: transform 0.5s;
+      }
+
+      .contact-card:hover::before {
+        transform: translateX(0);
+      }
+
+      .contact-card:hover {
+        transform: translateY(-15px) scale(1.02);
+        box-shadow: 0 30px 60px rgba(93, 58, 26, 0.2);
+        border-color: #ffd700;
+      }
+
+      .card-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #5d3a1a, #8b5a2b);
+        border-radius: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 25px;
+        font-size: 40px;
+        color: #ffd700;
+        transition: all 0.3s;
+        box-shadow: 0 10px 20px rgba(93, 58, 26, 0.2);
+      }
+
+      .contact-card:hover .card-icon {
+        transform: rotateY(180deg);
+        background: linear-gradient(135deg, #8b5a2b, #5d3a1a);
+      }
+
+      .card-icon span {
+        transition: transform 0.3s;
+      }
+
+      .contact-card:hover .card-icon span {
+        transform: rotateY(180deg);
+      }
+
+      .card-content h3 {
+        color: #5d3a1a;
+        font-size: 20px;
+        margin-bottom: 15px;
+      }
+
+      .card-content p {
+        color: #666;
+        font-size: 18px;
+        font-weight: 500;
+        margin-bottom: 15px;
+      }
+
+      .card-badge {
+        background: #f0e9e0;
+        padding: 8px 15px;
+        border-radius: 50px;
+        font-size: 14px;
+        color: #5d3a1a;
+        display: inline-block;
+        transition: all 0.3s;
+      }
+
+      .contact-card:hover .card-badge {
+        background: #ffd700;
+        color: #5d3a1a;
+      }
+
+      /* Main Contact Area */
+      .main-contact {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 40px;
+        margin-bottom: 60px;
+      }
+
+      /* Info Panel */
+      .info-panel {
+        background: white;
+        border-radius: 50px;
+        padding: 50px;
+        box-shadow: 0 30px 60px rgba(93, 58, 26, 0.15);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .info-panel::before {
+        content: "";
+        position: absolute;
+        top: -100px;
+        right: -100px;
+        width: 200px;
+        height: 200px;
+        background: radial-gradient(
+          circle,
+          rgba(255, 215, 0, 0.1),
+          transparent
+        );
+        border-radius: 50%;
+      }
+
+      .info-panel::after {
+        content: "";
+        position: absolute;
+        bottom: -50px;
+        left: -50px;
+        width: 150px;
+        height: 150px;
+        background: radial-gradient(circle, rgba(93, 58, 26, 0.1), transparent);
+        border-radius: 50%;
+      }
+
+      .panel-header {
+        position: relative;
+        z-index: 1;
+        margin-bottom: 40px;
+      }
+
+      .panel-header h3 {
+        color: #5d3a1a;
+        font-size: 36px;
+        margin-bottom: 15px;
+        position: relative;
+        display: inline-block;
+      }
+
+      .panel-header h3::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        width: 60%;
+        height: 3px;
+        background: linear-gradient(90deg, #ffd700, transparent);
+      }
+
+      .panel-header p {
+        color: #666;
+        font-size: 18px;
+        line-height: 1.6;
+      }
+
+      .info-details {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+      }
+
+      .detail-row {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 15px;
+        background: #f8f4ee;
+        border-radius: 20px;
+        transition: all 0.3s;
+        cursor: pointer;
+        border: 1px solid transparent;
+      }
+
+      .detail-row:hover {
+        background: #5d3a1a;
+        border-color: #ffd700;
+        transform: translateX(10px);
+        box-shadow: 0 10px 30px rgba(93, 58, 26, 0.2);
+      }
+
+      .detail-row:hover .detail-icon,
+      .detail-row:hover .detail-text p,
+      .detail-row:hover .detail-text small {
+        color: white;
+      }
+
+      .detail-icon {
+        width: 60px;
+        height: 60px;
+        background: white;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        color: #5d3a1a;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .detail-text {
+        flex: 1;
+      }
+
+      .detail-text p {
+        color: #333;
+        font-size: 18px;
+        font-weight: 500;
+        margin-bottom: 5px;
+      }
+
+      .detail-text small {
+        color: #999;
+        font-size: 14px;
+      }
+
+      .copy-hint {
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+
+      .detail-row:hover .copy-hint {
+        opacity: 1;
+      }
+
+      /* Form Panel */
+      .form-panel {
+        background: white;
+        border-radius: 50px;
+        padding: 50px;
+        box-shadow: 0 30px 60px rgba(93, 58, 26, 0.15);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .form-header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .form-header h3 {
+        color: #5d3a1a;
+        font-size: 32px;
+        margin-bottom: 10px;
+      }
+
+      .form-header p {
+        color: #666;
+      }
+
+      .floating-form {
+        position: relative;
+      }
+
+      .input-group {
+        position: relative;
+        margin-bottom: 25px;
+      }
+
+      .input-group input,
+      .input-group select,
+      .input-group textarea {
+        width: 100%;
+        padding: 18px 25px;
+        border: 2px solid #eee;
+        border-radius: 20px;
+        font-size: 16px;
+        transition: all 0.3s;
+        background: #f8f4ee;
+      }
+
+      .input-group label {
+        position: absolute;
+        left: 25px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        padding: 0 5px;
+        color: #999;
+        transition: all 0.3s;
+        pointer-events: none;
+      }
+
+      .input-group textarea ~ label {
+        top: 25px;
+        transform: none;
+      }
+
+      .input-group input:focus,
+      .input-group select:focus,
+      .input-group textarea:focus {
+        border-color: #ffd700;
+        outline: none;
+        background: white;
+        box-shadow: 0 0 0 8px rgba(255, 215, 0, 0.1);
+      }
+
+      .input-group input:focus ~ label,
+      .input-group input:valid ~ label,
+      .input-group select:focus ~ label,
+      .input-group select:valid ~ label,
+      .input-group textarea:focus ~ label,
+      .input-group textarea:valid ~ label {
+        top: 0;
+        transform: translateY(-50%) scale(0.9);
+        background: #f8f4ee;
+        color: #5d3a1a;
+        font-weight: bold;
+      }
+
+      .input-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 18px;
+        background: linear-gradient(135deg, #5d3a1a, #8b5a2b);
+        color: white;
+        border: none;
+        border-radius: 20px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 10px 20px rgba(93, 58, 26, 0.3);
+      }
+
+      .submit-btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 215, 0, 0.3),
+          transparent
+        );
+        transition: left 0.5s;
+      }
+
+      .submit-btn:hover::before {
+        left: 100%;
+      }
+
+      .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 15px 30px rgba(93, 58, 26, 0.4);
+      }
+
+      /* Map Section */
+      .map-section {
+        margin-bottom: 60px;
+        position: relative;
+        border-radius: 50px;
+        overflow: hidden;
+        box-shadow: 0 30px 60px rgba(93, 58, 26, 0.15);
+      }
+
+      .map-container {
+        height: 450px;
+        background: linear-gradient(135deg, #e0d6cc, #d0c0b0);
+        position: relative;
+      }
+
+      .map-overlay {
+        position: absolute;
+        top: 30px;
+        left: 30px;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 30px;
+        border-radius: 30px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        max-width: 300px;
+        border: 1px solid rgba(255, 215, 0, 0.3);
+      }
+
+      .map-overlay h4 {
+        color: #5d3a1a;
+        font-size: 24px;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .map-detail {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 15px;
+        padding: 10px;
+        border-radius: 15px;
+        transition: all 0.3s;
+      }
+
+      .map-detail:hover {
+        background: #5d3a1a;
+        color: white;
+      }
+
+      .map-detail:hover p {
+        color: white;
+      }
+
+      .map-detail-icon {
+        width: 40px;
+        height: 40px;
+        background: #ffd700;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #5d3a1a;
+      }
+
+      .map-detail p {
+        color: #666;
+      }
+
+      .direction-btn {
+        background: #5d3a1a;
+        color: white;
+        border: none;
+        padding: 15px 25px;
+        border-radius: 15px;
+        width: 100%;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s;
+        margin-top: 20px;
+      }
+
+      .direction-btn:hover {
+        background: #8b5a2b;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(93, 58, 26, 0.3);
+      }
+
+      /* Social Section */
+      .social-section {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+
+      .social-section h3 {
+        color: #5d3a1a;
+        font-size: 36px;
+        margin-bottom: 20px;
+      }
+
+      .social-section > p {
+        color: #666;
+        font-size: 18px;
+        margin-bottom: 50px;
+      }
+
+      .social-bubbles {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+      }
+
+      .bubble {
+        width: 120px;
+        height: 120px;
+        border-radius: 40px;
+        background: white;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        box-shadow: 0 20px 40px rgba(93, 58, 26, 0.1);
+        transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        cursor: pointer;
+        position: relative;
+        border: 2px solid transparent;
+      }
+
+      .bubble:hover {
+        transform: translateY(-20px) scale(1.1);
+        border-color: #ffd700;
+        box-shadow: 0 30px 60px rgba(93, 58, 26, 0.2);
+      }
+
+      .bubble-icon {
+        font-size: 40px;
+        transition: all 0.3s;
+      }
+
+      .bubble:hover .bubble-icon {
+        transform: scale(1.2);
+      }
+
+      .bubble span {
+        font-size: 14px;
+        font-weight: bold;
+      }
+
+      .bubble::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 3px;
+        background: #ffd700;
+        transition: width 0.3s;
+      }
+
+      .bubble:hover::after {
+        width: 50%;
+      }
+
+      .bubble:nth-child(1) {
+        color: #1877f2;
+      }
+      .bubble:nth-child(2) {
+        color: #25d366;
+      }
+      .bubble:nth-child(3) {
+        color: #0088cc;
+      }
+      .bubble:nth-child(4) {
+        color: #7c4dff;
+      }
+      .bubble:nth-child(5) {
+        color: #e4405f;
+      }
+
+      /* Business Hours */
+      .hours-section {
+        background: white;
+        border-radius: 50px;
+        padding: 60px;
+        margin-bottom: 60px;
+        box-shadow: 0 30px 60px rgba(93, 58, 26, 0.15);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hours-section::before {
+        content: "⏰";
+        position: absolute;
+        font-size: 200px;
+        opacity: 0.03;
+        bottom: -50px;
+        right: -50px;
+        transform: rotate(15deg);
+      }
+
+      .hours-header {
+        text-align: center;
+        margin-bottom: 50px;
+      }
+
+      .hours-header h3 {
+        color: #5d3a1a;
+        font-size: 36px;
+        margin-bottom: 15px;
+      }
+
+      .hours-header p {
+        color: #666;
+      }
+
+      .hours-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .hour-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 25px;
+        background: #f8f4ee;
+        border-radius: 20px;
+        transition: all 0.3s;
+        border: 1px solid transparent;
+      }
+
+      .hour-item:hover {
+        background: #5d3a1a;
+        color: white;
+        transform: scale(1.02);
+        border-color: #ffd700;
+        box-shadow: 0 10px 30px rgba(93, 58, 26, 0.2);
+      }
+
+      .hour-item:hover .day,
+      .hour-item:hover .time {
+        color: white;
+      }
+
+      .day {
+        color: #5d3a1a;
+        font-weight: bold;
+        font-size: 18px;
+      }
+
+      .time {
+        color: #666;
+        font-size: 18px;
+      }
+
+      .badge-closed {
+        background: #ff4444;
+        color: white;
+        padding: 5px 15px;
+        border-radius: 50px;
+        font-size: 14px;
+      }
+
+      /* FAQ Section */
+      .faq-section {
+        background: linear-gradient(135deg, #5d3a1a, #8b5a2b);
+        border-radius: 50px;
+        padding: 60px;
+        margin-bottom: 60px;
+        color: white;
+      }
+
+      .faq-header {
+        text-align: center;
+        margin-bottom: 50px;
+      }
+
+      .faq-header h3 {
+        font-size: 36px;
+        margin-bottom: 15px;
+      }
+
+      .faq-header p {
+        opacity: 0.9;
+      }
+
+      .faq-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+      }
+
+      .faq-item {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 25px;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: all 0.3s;
+        border: 1px solid rgba(255, 215, 0, 0.2);
+      }
+
+      .faq-item:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-5px);
+        border-color: #ffd700;
+      }
+
+      .faq-question {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 15px;
+      }
+
+      .faq-question span {
+        font-size: 24px;
+      }
+
+      .faq-question h4 {
+        font-size: 18px;
+      }
+
+      .faq-answer {
+        margin-left: 40px;
+        line-height: 1.6;
+        opacity: 0.9;
+      }
+
+      /* Newsletter */
+      .newsletter {
+        background: white;
+        border-radius: 100px;
+        padding: 40px 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 40px;
+        box-shadow: 0 30px 60px rgba(93, 58, 26, 0.15);
+        margin-bottom: 60px;
+      }
+
+      .newsletter-content h3 {
+        color: #5d3a1a;
+        font-size: 28px;
+        margin-bottom: 10px;
+      }
+
+      .newsletter-content p {
+        color: #666;
+      }
+
+      .newsletter-form {
+        display: flex;
+        gap: 15px;
+        min-width: 400px;
+      }
+
+      .newsletter-form input {
+        flex: 1;
+        padding: 18px 25px;
+        border: 2px solid #eee;
+        border-radius: 50px;
+        font-size: 16px;
+        transition: all 0.3s;
+      }
+
+      .newsletter-form input:focus {
+        border-color: #ffd700;
+        outline: none;
+        box-shadow: 0 0 0 5px rgba(255, 215, 0, 0.1);
+      }
+
+      .newsletter-form button {
+        padding: 18px 35px;
+        background: linear-gradient(135deg, #5d3a1a, #8b5a2b);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s;
+        white-space: nowrap;
+      }
+
+      .newsletter-form button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(93, 58, 26, 0.3);
+      }
+
+      /* Footer */
+      footer {
+        background: #2c1a0e;
+        color: white;
+        padding: 60px 30px 30px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .footer-content {
+        max-width: 1400px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 1;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 60px;
+        margin-bottom: 60px;
+      }
+
+      .footer-about h3 {
+        font-size: 24px;
+        margin-bottom: 20px;
+        background: linear-gradient(135deg, #ffd700, #fff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .footer-about p {
+        color: #ffe5b4;
+        line-height: 1.8;
+        margin-bottom: 20px;
+      }
+
+      .footer-links h4 {
+        color: #ffd700;
+        margin-bottom: 20px;
+        font-size: 18px;
+      }
+
+      .footer-links a {
+        display: block;
+        color: #ffe5b4;
+        text-decoration: none;
+        margin-bottom: 12px;
+        transition: all 0.3s;
+      }
+
+      .footer-links a:hover {
+        color: #ffd700;
+        transform: translateX(5px);
+      }
+
+      .footer-bottom {
+        text-align: center;
+        padding-top: 30px;
+        border-top: 1px solid rgba(255, 215, 0, 0.1);
+        color: #ffe5b4;
+      }
+
+      /* Animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .contact-card,
+      .info-panel,
+      .form-panel,
+      .map-section,
+      .social-section,
+      .hours-section,
+      .faq-section,
+      .newsletter {
+        animation: fadeInUp 0.8s ease-out forwards;
+      }
+
+      /* Responsive */
+      @media (max-width: 1200px) {
+        .contact-cards {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .footer-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 768px) {
+        nav {
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        .nav-links {
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 20px;
+        }
+
+        .hero-content h1 {
+          font-size: 40px;
+        }
+
+        .contact-cards {
+          grid-template-columns: 1fr;
+        }
+
+        .main-contact {
+          grid-template-columns: 1fr;
+        }
+
+        .input-row {
+          grid-template-columns: 1fr;
+        }
+
+        .hours-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .faq-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .newsletter {
+          flex-direction: column;
+          text-align: center;
+          border-radius: 50px;
+          padding: 40px;
+        }
+
+        .newsletter-form {
+          min-width: auto;
+          width: 100%;
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+
+        .map-overlay {
+          position: relative;
+          top: 0;
+          left: 0;
+          max-width: none;
+          border-radius: 0;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .contact-hero {
+          padding: 60px 20px;
+        }
+
+        .hero-content h1 {
+          font-size: 32px;
+        }
+
+        .info-panel,
+        .form-panel,
+        .hours-section,
+        .faq-section {
+          padding: 30px;
+        }
+
+        .newsletter-form {
+          flex-direction: column;
+        }
+
+        .social-bubbles {
+          gap: 15px;
+        }
+
+        .bubble {
+          width: 100px;
+          height: 100px;
+        }
+      }
+
+      /* Loading Animation */
+      .loading {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: #5d3a1a;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 0.5s;
+      }
+
+      .loading.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .loader {
+        width: 80px;
+        height: 80px;
+        border: 5px solid #ffd700;
+        border-top-color: transparent;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Loading Animation -->
+    <div class="loading" id="loading">
+      <div class="loader"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+      <div class="logo">
+        <h2>ကြေးကဗ္မည်း</h2>
+        <p>မြန်မာ့ရိုးရာ လက်မှုအနုပညာ</p>
+      </div>
+      <div class="nav-links">
+        <a href="index.html">ပင်မ</a>
+        <!-- <a href="about.html">အကြောင်းအရာ</a> -->
+        <a href="about.html">ဝန်ဆောင်မှုများ</a>
+        <a href="viewproject.html">လက်ရာများ</a>
+        <a href="contact.html" class="active">ဆက်သွယ်ရန်</a>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="contact-hero">
+      <div class="hero-content">
+        <h1>ဆက်သွယ်ရန်</h1>
+        <p>
+          သင့်အတွက် စိတ်ကြိုက်ကဗ္မည်းပြားများ ပြုလုပ်ရန် ယခုပဲ ဆက်သွယ်လိုက်ပါ
+        </p>
+        <div class="hero-decoration">
+          <div class="decoration-dot"></div>
+          <div class="decoration-dot"></div>
+          <div class="decoration-dot"></div>
+          <div class="decoration-dot"></div>
+          <div class="decoration-dot"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+      <!-- Contact Cards -->
+      <div class="contact-cards">
+        <div
+          class="contact-card"
+          onclick="window.location.href = 'tel:097654321'"
+        >
+          <div class="card-icon"><span>📞</span></div>
+          <div class="card-content">
+            <h3>ဖုန်းခေါ်ဆိုရန်</h3>
+            <p>09-7654 321</p>
+            <span class="card-badge">၂၄ နာရီ</span>
+          </div>
+        </div>
+
+        <div
+          class="contact-card"
+          onclick="window.location.href = 'https://m.me/kyaykabar'"
+        >
+          <div class="card-icon"><span>💬</span></div>
+          <div class="card-content">
+            <h3>Messenger</h3>
+            <p>@kyaykabar</p>
+            <span class="card-badge">ချက်ချင်းစာပြန်</span>
+          </div>
+        </div>
+
+        <div
+          class="contact-card"
+          onclick="window.location.href = 'viber://add?number=097654321'"
+        >
+          <div class="card-icon"><span>📱</span></div>
+          <div class="card-content">
+            <h3>Viber</h3>
+            <p>09-7654 321</p>
+            <span class="card-badge">အသံ/စာတို့</span>
+          </div>
+        </div>
+
+        <div
+          class="contact-card"
+          onclick="window.location.href = 'https://t.me/kyaykabar'"
+        >
+          <div class="card-icon"><span>✈️</span></div>
+          <div class="card-content">
+            <h3>Telegram</h3>
+            <p>@kyaykabar</p>
+            <span class="card-badge">ချက်တင် Bot</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Contact Area -->
+      <div class="main-contact">
+        <!-- Info Panel -->
+        <div class="info-panel">
+          <div class="panel-header">
+            <h3>ဆက်သွယ်ရန် အချက်အလက်များ</h3>
+            <p>
+              အောက်ပါလမ်းကြောင်းများမှတစ်ဆင့် ကျွန်ုပ်တို့ထံ
+              ဆက်သွယ်မေးမြန်းနိုင်ပါသည်
+            </p>
+          </div>
+
+          <div class="info-details">
+            <div class="detail-row" onclick="copyToClipboard('097654321')">
+              <div class="detail-icon">📞</div>
+              <div class="detail-text">
+                <p>09-7654 321, 09-1234 567</p>
+                <small>မိနစ် ၃၀ အတွင်း ပြန်လည်ဆက်သွယ်ပါမည်</small>
+              </div>
+              <div class="copy-hint">📋 ကူးယူရန်</div>
+            </div>
+
+            <div
+              class="detail-row"
+              onclick="copyToClipboard('kyaykabar@gmail.com')"
+            >
+              <div class="detail-icon">📧</div>
+              <div class="detail-text">
+                <p>kyaykabar@gmail.com</p>
+                <small>၂၄ နာရီအတွင်း အီးမေးလ်ပြန်ကြားပေးပါသည်</small>
+              </div>
+              <div class="copy-hint">📋 ကူးယူရန်</div>
+            </div>
+
+            <div class="detail-row">
+              <div class="detail-icon">📍</div>
+              <div class="detail-text">
+                <p>အမှတ် ၁၂၃၊ ၈၆ လမ်း၊ မန္တလေးမြို့</p>
+                <small>Google Map တွင် ရှာဖွေနိုင်ပါသည်</small>
+              </div>
+              <div class="copy-hint">🗺️ လမ်းညွှန်</div>
+            </div>
+
+            <div class="detail-row">
+              <div class="detail-icon">⏰</div>
+              <div class="detail-text">
+                <p>နံနက် ၈း၀၀ မှ ညနေ ၆း၀၀ ထိ</p>
+                <small>တနင်္ဂနွေနေ့ ပိတ်ပါသည်</small>
+              </div>
+              <div class="copy-hint">📅 အချိန်စစ်ဆေး</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Panel -->
+        <div class="form-panel">
+          <div class="form-header">
+            <h3>အမြန်စာပို့ရန်</h3>
+            <p>သင့်အချက်အလက်များကို ဖြည့်သွင်းပြီး စာပို့လိုက်ပါ</p>
+          </div>
+
+          <form
+            class="floating-form"
+            id="contactForm"
+            onsubmit="return sendMessage(event);"
+          >
+            <div class="input-row">
+              <div class="input-group">
+                <input type="text" id="name" required />
+                <label for="name">အမည်</label>
+              </div>
+              <div class="input-group">
+                <input type="text" id="phone" required />
+                <label for="phone">ဖုန်းနံပါတ်</label>
+              </div>
+            </div>
+
+            <div class="input-row">
+              <div class="input-group">
+                <input type="email" id="email" />
+                <label for="email">အီးမေးလ် (ထည့်ရန်မလို)</label>
+              </div>
+              <div class="input-group">
+                <select id="service">
+                  <option value="" disabled selected></option>
+                  <option value="pagoda">ဘုရားကဗ္မည်း</option>
+                  <option value="bell">ခေါင်းလောင်းကဗ္မည်း</option>
+                  <option value="monastery">ကျောင်းကန်ကဗ္မည်း</option>
+                  <option value="special">အထူးပြုလုပ်ချက်</option>
+                </select>
+                <label for="service">ဝန်ဆောင်မှုရွေးချယ်ပါ</label>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <textarea id="message" rows="4" required></textarea>
+              <label for="message"
+                >အကြောင်းအရာ (အသေးစိတ်ရေးသားနိုင်ပါသည်)</label
+              >
+            </div>
+
+            <button type="submit" class="submit-btn">
+              <span>📤 စာပို့မည်</span>
+            </button>
+
+            <p
+              style="
+                text-align: center;
+                margin-top: 20px;
+                color: #999;
+                font-size: 14px;
+              "
+            >
+              စာပို့လိုက်သည်နှင့် ကျွန်ုပ်တို့မှ ၂၄ နာရီအတွင်း
+              ပြန်လည်ဆက်သွယ်ပါမည်
+            </p>
+          </form>
+        </div>
+      </div>
+
+      <!-- Map Section -->
+      <div class="map-section">
+        <div class="map-container">
+          <!-- Google Map Placeholder with Animation -->
+          <div
+            style="
+              width: 100%;
+              height: 100%;
+              background: linear-gradient(
+                45deg,
+                #e0d6cc 25%,
+                #d0c0b0 25%,
+                #d0c0b0 50%,
+                #e0d6cc 50%,
+                #e0d6cc 75%,
+                #d0c0b0 75%
+              );
+              background-size: 40px 40px;
+              animation: move 20s linear infinite;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            "
+          >
+            <div
+              style="
+                text-align: center;
+                background: rgba(255, 255, 255, 0.9);
+                padding: 30px;
+                border-radius: 30px;
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+              "
+            >
+              <div
+                style="
+                  font-size: 64px;
+                  margin-bottom: 10px;
+                  animation: bounce 2s infinite;
+                "
+              >
+                📍
+              </div>
+              <h3 style="color: #5d3a1a; font-size: 24px; margin-bottom: 10px">
+                Google Map တွင် ကြည့်ရှုရန်
+              </h3>
+              <p style="color: #666">အမှတ် ၁၂၃၊ ၈၆ လမ်း၊ မန္တလေးမြို့</p>
+              <button
+                onclick="
+                  window.open(
+                    'https://maps.google.com/?q=အမှတ် ၁၂၃၊ ၈၆ လမ်း၊ မန္တလေး',
+                  )
+                "
+                style="
+                  margin-top: 20px;
+                  padding: 12px 30px;
+                  background: #5d3a1a;
+                  color: white;
+                  border: none;
+                  border-radius: 50px;
+                  cursor: pointer;
+                "
+              >
+                🗺️ လမ်းညွှန်ဖွင့်ရန်
+              </button>
+            </div>
+          </div>
+
+          <div class="map-overlay">
+            <h4>📍 ကျွန်ုပ်တို့၏ တည်နေရာ</h4>
+            <div class="map-detail">
+              <div class="map-detail-icon">🚗</div>
+              <p>ကားပါကင်အဆင်ပြေ</p>
+            </div>
+            <div class="map-detail">
+              <div class="map-detail-icon">🚌</div>
+              <p>ဘတ်စကားမှတ်တိုင်အနီး</p>
+            </div>
+            <div class="map-detail">
+              <div class="map-detail-icon">🏪</div>
+              <p>ဆိုင်ရှေ့တွင် အလွယ်တကူရှာဖွေနိုင်</p>
+            </div>
+            <button
+              class="direction-btn"
+              onclick="
+                window.open(
+                  'https://maps.google.com/?q=အမှတ် ၁၂၃၊ ၈၆ လမ်း၊ မန္တလေး',
+                )
+              "
+            >
+              🗺️ လမ်းညွှန်ရယူရန်
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social Section -->
+      <div class="social-section">
+        <h3>လူမှုကွန်ရက်များမှတစ်ဆင့် ဆက်သွယ်ရန်</h3>
+        <p>
+          အောက်ပါလူမှုကွန်ရက်စာမျက်နှာများမှတစ်ဆင့်လည်း
+          ဆက်သွယ်မေးမြန်းနိုင်ပါသည်
+        </p>
+
+        <div class="social-bubbles">
+          <div
+            class="bubble"
+            onclick="window.open('https://facebook.com/kyaykabar.art')"
+          >
+            <div class="bubble-icon">📘</div>
+            <span>Facebook</span>
+          </div>
+          <div class="bubble" onclick="window.open('https://wa.me/9597654321')">
+            <div class="bubble-icon">💬</div>
+            <span>WhatsApp</span>
+          </div>
+          <div class="bubble" onclick="window.open('https://t.me/kyaykabar')">
+            <div class="bubble-icon">✈️</div>
+            <span>Telegram</span>
+          </div>
+          <div
+            class="bubble"
+            onclick="window.open('viber://add?number=097654321')"
+          >
+            <div class="bubble-icon">📱</div>
+            <span>Viber</span>
+          </div>
+          <div
+            class="bubble"
+            onclick="window.open('https://instagram.com/kyaykabar.art')"
+          >
+            <div class="bubble-icon">📷</div>
+            <span>Instagram</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Business Hours -->
+      <div class="hours-section">
+        <div class="hours-header">
+          <h3>⏰ လုပ်ငန်းဖွင့်ချိန်</h3>
+          <p>
+            ကျွန်ုပ်တို့၏ လုပ်ငန်းဆောင်ရွက်ချိန်များကို အောက်တွင်
+            ကြည့်ရှုနိုင်ပါသည်
+          </p>
+        </div>
+
+        <div class="hours-grid">
+          <div class="hour-item">
+            <span class="day">တနင်္လာ</span>
+            <span class="time">၈:၀၀ - ၁၈:၀၀</span>
+          </div>
+          <div class="hour-item">
+            <span class="day">အင်္ဂါ</span>
+            <span class="time">၈:၀၀ - ၁၈:၀၀</span>
+          </div>
+          <div class="hour-item">
+            <span class="day">ဗုဒ္ဓဟူး</span>
+            <span class="time">၈:၀၀ - ၁၈:၀၀</span>
+          </div>
+          <div class="hour-item">
+            <span class="day">ကြာသပတေး</span>
+            <span class="time">၈:၀၀ - ၁၈:၀၀</span>
+          </div>
+          <div class="hour-item">
+            <span class="day">သောကြာ</span>
+            <span class="time">၈:၀၀ - ၁၈:၀၀</span>
+          </div>
+          <div class="hour-item">
+            <span class="day">စနေ</span>
+            <span class="time">၈:၀၀ - ၁၆:၀၀</span>
+          </div>
+          <div class="hour-item">
+            <span class="day">တနင်္ဂနွေ</span>
+            <span class="badge-closed">ပိတ်သည်</span>
+          </div>
+          <div class="hour-item">
+            <span class="day">ဘုရားနေ့များ</span>
+            <span class="time">၈:၀၀ - ၁၂:၀၀</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Section -->
+      <div class="faq-section">
+        <div class="faq-header">
+          <h3>မေးလေ့ရှိသောမေးခွန်းများ</h3>
+          <p>သင့်စိတ်ထဲမှာ ရှိနေနိုင်တဲ့ မေးခွန်းများအတွက် အဖြေများ</p>
+        </div>
+
+        <div class="faq-grid">
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+              <span>❓</span>
+              <h4>ကြေးကဗ္မည်းပြုလုပ်ရန် ဘယ်လောက်ကြာမလဲ?</h4>
+            </div>
+            <div class="faq-answer" style="display: none">
+              ပုံမှန်အားဖြင့် ၃ ရက်မှ ၇ ရက်အတွင်း ပြုလုပ်ပေးပါသည်။
+              အရွယ်အစားနှင့် အနုစိတ်ပေါ်မူတည်၍ ကြာမြင့်ချိန် ကွာခြားနိုင်ပါသည်။
+            </div>
+          </div>
+
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+              <span>❓</span>
+              <h4>ငွေပေးချေမှုစနစ်က ဘယ်လိုလဲ?</h4>
+            </div>
+            <div class="faq-answer" style="display: none">
+              KBZ Pay, Wave Money, AYA Pay, CB Pay တို့ဖြင့်
+              ငွေပေးချေနိုင်ပါသည်။ ငွေသားဖြင့်လည်း ပေးချေနိုင်ပါသည်။
+            </div>
+          </div>
+
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+              <span>❓</span>
+              <h4>နယ်ကိုပို့ဆောင်ပေးပါသလား?</h4>
+            </div>
+            <div class="faq-answer" style="display: none">
+              ဟုတ်ကဲ့၊ မြန်မာနိုင်ငံတစ်ဝန်း အခမဲ့ပို့ဆောင်ပေးပါသည်။ ရန်ကုန်၊
+              မန္တလေး အပါအဝင် မြို့ကြီးများသို့ ၂၄ နာရီအတွင်း ရောက်ရှိပါသည်။
+            </div>
+          </div>
+
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+              <span>❓</span>
+              <h4>ဒီဇိုင်းအခမဲ့ရေးဆွဲပေးပါသလား?</h4>
+            </div>
+            <div class="faq-answer" style="display: none">
+              ဟုတ်ကဲ့၊ ဒီဇိုင်း အခမဲ့ရေးဆွဲပေးပါသည်။ စိတ်ကြိုက်ဒီဇိုင်းများကို ၃
+              ကြိမ်အထိ ပြင်ဆင်ပေးပါသည်။
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="newsletter">
+        <div class="newsletter-content">
+          <h3>📧 သတင်းလွှာ လက်ခံရယူရန်</h3>
+          <p>
+            ကျွန်ုပ်တို့၏ နောက်ဆုံးရ လက်ရာများ၊ ပရိုမိုးရှင်းများကို
+            ပထမဆုံးသိရှိလိုက်ပါ
+          </p>
+        </div>
+        <div class="newsletter-form">
+          <input
+            type="email"
+            id="newsletterEmail"
+            placeholder="သင့်အီးမေးလ်လိပ်စာ"
+          />
+          <button onclick="subscribeNewsletter()">စာရင်းသွင်းမည်</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-grid">
+          <div class="footer-about">
+            <h3>ကြေးကဗ္မည်း လုပ်ငန်း</h3>
+            <p>
+              မြန်မာ့ရိုးရာ လက်မှုအနုပညာဖြင့် တန်ဖိုးရှိသော အမှတ်တရများ
+              ဖန်တီးခြင်း။ နှစ်ပေါင်း ၂၀ ကျော် အတွေ့အကြုံရှိ
+              လုပ်ငန်းတစ်ခုဖြစ်ပါသည်။
+            </p>
+          </div>
+
+          <div class="footer-links">
+            <h4>လင့်ခ်များ</h4>
+            <a href="index.html">ပင်မ</a>
+            <a href="about.html">အကြောင်းအရာ</a>
+            <a href="services.html">ဝန်ဆောင်မှုများ</a>
+            <a href="gallery.html">လက်ရာများ</a>
+            <a href="contact.html">ဆက်သွယ်ရန်</a>
+          </div>
+
+          <div class="footer-links">
+            <h4>ဝန်ဆောင်မှုများ</h4>
+            <a href="services.html#pagoda">ဘုရားကဗ္မည်း</a>
+            <a href="services.html#bell">ခေါင်းလောင်းကဗ္မည်း</a>
+            <a href="services.html#monastery">ကျောင်းကန်ကဗ္မည်း</a>
+            <a href="services.html#special">အထူးပြုလုပ်ချက်များ</a>
+          </div>
+
+          <div class="footer-links">
+            <h4>ဆက်သွယ်ရန်</h4>
+            <a href="tel:097654321">📞 09-7654 321</a>
+            <a href="mailto:kyaykabar@gmail.com">📧 kyaykabar@gmail.com</a>
+            <a href="#">📍 အမှတ် ၁၂၃၊ ၈၆ လမ်း၊ မန္တလေး</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            © 2024 ကြေးကဗ္မည်း လုပ်ငန်း - မြန်မာနိုင်ငံတစ်ဝန်း ပို့ဆောင်ပေးခြင်း
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+      // Loading animation
+      window.addEventListener("load", function () {
+        setTimeout(function () {
+          document.getElementById("loading").classList.add("hidden");
+        }, 1000);
+      });
+
+      // Copy to clipboard function
+      function copyToClipboard(text) {
+        navigator.clipboard.writeText(text).then(function () {
+          showNotification(`'${text}' ကို ကူးယူပြီးပါပြီ`);
+        });
+      }
+
+      // Show notification
+      function showNotification(message) {
+        const notification = document.createElement("div");
+        notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #5D3A1A;
+                color: white;
+                padding: 15px 25px;
+                border-radius: 50px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+                z-index: 9999;
+                animation: slideIn 0.3s ease;
+            `;
+        notification.textContent = message;
+        document.body.appendChild(notification);
+
+        setTimeout(function () {
+          notification.style.animation = "slideOut 0.3s ease";
+          setTimeout(function () {
+            notification.remove();
+          }, 300);
+        }, 3000);
+      }
+
+      // Send message function
+      function sendMessage(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("name").value;
+        const phone = document.getElementById("phone").value;
+        const email = document.getElementById("email").value;
+        const service = document.getElementById("service").value;
+        const message = document.getElementById("message").value;
+
+        if (!name || !phone || !message) {
+          showNotification(
+            "ကျေးဇူးပြု၍ အမည်၊ ဖုန်းနံပါတ်နှင့် အကြောင်းအရာ ဖြည့်သွင်းပါ။",
+          );
+          return false;
+        }
+
+        // Format message
+        let fullMessage = `အမည်: ${name}%0A`;
+        fullMessage += `ဖုန်း: ${phone}%0A`;
+        fullMessage += `Email: ${email || "မပါ"}%0A`;
+        fullMessage += `ဝန်ဆောင်မှု: ${service || "မရွေးရသေး"}%0A`;
+        fullMessage += `အကြောင်းအရာ: ${message}`;
+
+        // Open Viber
+        window.open(
+          `viber://pa?chatURI=kyaykabar&text=${fullMessage}`,
+          "_blank",
+        );
+
+        showNotification(
+          "စာပို့ခြင်း အောင်မြင်ပါသည်။ မကြာမီ ပြန်လည်ဆက်သွယ်ပါမည်။",
+        );
+
+        document.getElementById("contactForm").reset();
+        return false;
+      }
+
+      // Subscribe newsletter
+      function subscribeNewsletter() {
+        const email = document.getElementById("newsletterEmail").value;
+
+        if (!email) {
+          showNotification("ကျေးဇူးပြု၍ အီးမေးလ်လိပ်စာ ထည့်သွင်းပါ။");
+          return;
+        }
+
+        showNotification("စာရင်းသွင်းခြင်း အောင်မြင်ပါသည်။ ကျေးဇူးတင်ပါသည်။");
+        document.getElementById("newsletterEmail").value = "";
+      }
+
+      // Toggle FAQ
+      function toggleFaq(element) {
+        const answer = element.querySelector(".faq-answer");
+        if (answer.style.display === "none") {
+          answer.style.display = "block";
+        } else {
+          answer.style.display = "none";
+        }
+      }
+
+      // Smooth scroll for navigation
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+            });
+          }
+        });
+      });
+
+      // Phone number formatting
+      document.getElementById("phone").addEventListener("input", function (e) {
+        let value = e.target.value.replace(/\D/g, "");
+        if (value.length > 0) {
+          if (value.startsWith("09")) {
+            value = value.slice(0, 10);
+          }
+        }
+        e.target.value = value;
+      });
+
+      // Animation keyframes
+      const style = document.createElement("style");
+      style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+            }
+
+            @keyframes move {
+                0% { background-position: 0 0; }
+                100% { background-position: 40px 40px; }
+            }
+
+            @keyframes bounce {
+                0%, 100% { transform: translateY(0); }
+                50% { transform: translateY(-20px); }
+            }
+        `;
+      document.head.appendChild(style);
+    </script>
+  </body>
+</html>
